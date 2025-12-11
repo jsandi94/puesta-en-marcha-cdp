@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Formulario Puesta en Marcha - CDP</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo-box">
+      <img src="logoazulcdp.png" alt="CDP Logo" class="cdp-logo" />
+      <div class="logo-text">
+      <span class="logo-subtitle">Reporte de Puesta en Marcha</span>
+      </div>
+      </div>
+
+      <div class="header-meta">
+        <span class="meta-pill">Arctic Bunker</span>
+        <span class="meta-pill secondary">Soporte Técnico</span>
+      </div>
+    </header>
+
+    <!-- Stepper -->
+    <div class="stepper" id="stepper">
+      <div class="step active" data-step="0">
+        <div class="step-number">1</div>
+        <div class="step-label">Datos generales</div>
+      </div>
+      <div class="step" data-step="1">
+        <div class="step-number">2</div>
+        <div class="step-label">Condiciones previas</div>
+      </div>
+      <div class="step" data-step="2">
+        <div class="step-number">3</div>
+        <div class="step-label">Configuraciones</div>
+      </div>
+      <div class="step" data-step="3">
+        <div class="step-number">4</div>
+        <div class="step-label">Verificación & firma</div>
+      </div>
+    </div>
+
+    <form id="puestamarcha-form">
+      <!-- PASO 1 -->
+      <section class="step-content active" data-step-content="0">
+        <div class="field-group">
+          <div class="field-group-title">Datos generales del equipo</div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Marca<span class="required">*</span></label>
+              <input type="text" name="marca" value="CDP" required />
+            </div>
+            <div class="field">
+              <label>Modelo<span class="required">*</span></label>
+              <input type="text" name="modelo" required />
+            </div>
+            <div class="field">
+              <label>Número de serie<span class="required">*</span></label>
+              <input type="text" name="numero_serie" required />
+            </div>
+            <div class="field">
+              <label>Capacidad (kW)<span class="required">*</span></label>
+              <input type="number" step="0.1" name="capacidad_kw" required />
+            </div>
+            <div class="field">
+              <label>Voltaje<span class="required">*</span></label>
+              <input type="text" name="voltaje" required />
+            </div>
+            <div class="field">
+              <label>Fases (cantidad)<span class="required">*</span></label>
+              <input type="number" name="fases" required />
+            </div>
+            <div class="field">
+              <label>N° Factura</label>
+              <input type="text" name="numero_factura" />
+            </div>
+          </div>
+
+          <div class="spacer"></div>
+
+          <!-- Esta parte es para subir la factura -->
+          <div class="file-input">
+            <p>Subir factura de compra del equipo.</p>
+            <p><strong>Formato:</strong> PDF, JPG, PNG.</p>
+            <input
+            id="factura"
+            type="file"
+            name="factura"
+            accept=".pdf,image/*"
+            required
+           />
+          <div id="factura-error" class="error" style="display:none;">
+          Debe adjuntar la factura del equipo.
+          </div>
+          </div>
+
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="field-group">
+          <div class="field-group-title">Datos generales del cliente</div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Cliente final<span class="required">*</span></label>
+              <input type="text" name="cliente_final" required />
+            </div>
+            <div class="field">
+              <label>Ubicación de instalación<span class="required">*</span></label>
+              <input type="text" name="ubicacion_instalacion" required />
+            </div>
+            <div class="field">
+              <label>Fecha de instalación<span class="required">*</span></label>
+              <input type="date" name="fecha_instalacion" required />
+            </div>
+            <div class="field">
+              <label>Fecha de puesta en marcha<span class="required">*</span></label>
+              <input type="date" name="fecha_puesta_marcha" required />
+            </div>
+            <div class="field">
+              <label>Técnico de puesta en marcha<span class="required">*</span></label>
+              <input type="text" name="tecnico_puesta_marcha" required />
+            </div>
+
+            <div class="field">
+            <label for="correo_reporte">
+            Indique el correo donde desea enviar el reporte:
+            </label>
+            <input
+            type="email"
+            id="correo_reporte"
+            name="correo_reporte"
+            placeholder="cliente@ejemplo.com"
+            />
+            <small>Si lo deja en blanco, el reporte solo se enviará a los correos internos.</small>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section class="step-content" data-step-content="1">
+        <div class="field-group">
+          <div class="field-group-title">Condiciones previas a la puesta en marcha</div>
+
+          <div class="grid grid-1">
+            <label class="checkbox-row">
+              <input type="checkbox" id="alimentacion_ok" name="alimentacion_ok" />
+              <span>Alimentación eléctrica instalada y verificada</span>
+            </label>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Calibre de Cable (AWG)</label>
+              <input type="text" name="calibre_cable_awg" />
+            </div>
+            <div class="field">
+              <label>Corriente nominal del breaker (A)</label>
+              <input type="number" step="0.1" name="corriente_breaker" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid grid-1">
+            <label class="checkbox-row">
+              <input type="checkbox" id="tierra_ok" name="tierra_ok" />
+              <span>Tierra física y puesta a tierra confirmada</span>
+            </label>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Medición Tierra / Neutro (Voltaje)</label>
+              <input type="text" name="medicion_tierra_neutro" />
+            </div>
+            <div class="field">
+              <label>Medición de Tierra Física (Ohm / Telurómetro)</label>
+              <input type="text" name="medicion_tierra_fisica" />
+            </div>
+            <div class="field field-full">
+              <label>Verificación física de instalación de tierra (nota)</label>
+              <textarea name="verificacion_tierra"></textarea>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid grid-1">
+            <label class="checkbox-row">
+              <input type="checkbox" id="drenajes_ok" name="drenajes_ok" />
+              <span>Drenajes conectados y probados</span>
+            </label>
+          </div>
+
+          <div class="grid grid-3">
+            <div class="field">
+              <label>¿Tubería de entrada de agua para deshumidificador?</label>
+              <select name="tuberia_agua_deshumidificador">
+                <option value="">Seleccione...</option>
+                <option>Sí</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>¿Bomba de condensado instalada?</label>
+              <select name="bomba_condensado">
+                <option value="">Seleccione...</option>
+                <option>Sí</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>¿Drenaje de agua instalado?</label>
+              <select name="drenaje_agua">
+                <option value="">Seleccione...</option>
+                <option>Sí</option>
+                <option>No</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid grid-1">
+            <label class="checkbox-row">
+              <input type="checkbox" id="conexiones_frig_ok" name="conexiones_frig_ok" />
+              <span>Conexiones frigoríficas completas y presurizadas</span>
+            </label>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Diámetro tubería baja presión (en pulgadas):</label>
+              <input type="text" name="diametro_baja" />
+            </div>
+            <div class="field">
+              <label>Diámetro tubería alta presión  (en pulgadas):</label>
+              <input type="text" name="diametro_alta" />
+            </div>
+            <div class="field">
+              <label>Largo entre evaporadora y condensadora (metros)</label>
+              <input type="number" step="0.1" name="distancia_evap_cond" />
+            </div>
+            <div class="field">
+              <label>Diferencia de altura (± m)</label>
+              <input type="number" step="0.1" name="diferencia_altura" />
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Temperatura ambiente inicial (°C)</label>
+              <input type="number" step="0.1" name="temp_ambiente_inicial" />
+            </div>
+            <div class="field">
+              <label>Humedad relativa inicial (%)</label>
+              <input type="number" step="0.1" name="humedad_inicial" />
+            </div>
+          </div>
+
+          <div class="grid grid-1">
+            <label class="checkbox-row">
+              <input type="checkbox" id="sistema_sin_fugas" name="sistema_sin_fugas" />
+              <span>Sistema libre de fugas (prueba con nitrógeno)</span>
+            </label>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="field field-full">
+              <label>Presión de N2 (Inicial / Final / Tiempo)</label>
+              <textarea name="presion_n2"></textarea>
+            </div>
+            <div class="field">
+              <label>Vacío del sistema (micrones alcanzados)</label>
+              <input type="text" name="vacio_micrones" />
+            </div>
+          </div>
+        
+            <div class="file-input">
+            <p><strong>Adjuntar fotografía donde se muestre el valor alcanzado con el vacuómetro (mínimo 500 micrones)</strong></p>
+            <p><strong>Obligatorio</strong> • Formatos permitidos: JPG, PNG</p>
+
+             <input
+            id="foto_vacio"
+            type="file"
+            name="foto_vacio"
+            accept="image/*"
+            required
+            />
+
+            <div id="foto-vacio-error" class="error" style="display:none;">
+             Debe adjuntar la foto del vacío (vacuómetro).
+            </div>
+              </div>  
+        </div>
+      </section>
+
+      <!-- PASO 3 -->
+      <section class="step-content" data-step-content="2">
+        <div class="field-group">
+          <div class="field-group-title">Configuración eléctrica</div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label>Voltaje de alimentación medido (V)</label>
+              <input type="number" step="0.1" name="voltaje_medido" />
+            </div>
+            <div class="field">
+              <label>Corriente fase R (A)</label>
+              <input type="number" step="0.1" name="corriente_r" />
+            </div>
+            <div class="field">
+              <label>Corriente fase S (A)</label>
+              <input type="number" step="0.1" name="corriente_s" />
+            </div>
+            <div class="field">
+              <label>Corriente fase T (A)</label>
+              <input type="number" step="0.1" name="corriente_t" />
+            </div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="field-group">
+          <div class="field-group-title">Configuración de refrigeración</div>
+          <div class="grid grid-3">
+            <div class="field">
+              <label>Tipo de refrigerante (R-XX)</label>
+              <input type="text" name="tipo_refrigerante" />
+            </div>
+            <div class="field">
+              <label>Cantidad de refrigerante (Kg)</label>
+              <input type="number" step="0.1" name="cantidad_refrigerante" />
+            </div>
+            <div class="field">
+              <label>Presión de succión (psi/bar)</label>
+              <input type="text" name="presion_succion" />
+            </div>
+            <div class="field">
+              <label>Presión de descarga (psi/bar)</label>
+              <input type="text" name="presion_descarga" />
+            </div>
+            <div class="field">
+              <label>Subenfriamiento (°C)</label>
+              <input type="number" step="0.1" name="subenfriamiento" />
+            </div>
+            <div class="field">
+              <label>Sobrecalentamiento (°C)</label>
+              <input type="number" step="0.1" name="sobrecalentamiento" />
+            </div>
+            <div class="field">
+              <label>Temperatura aire de retorno (°C)</label>
+              <input type="number" step="0.1" name="temp_aire_retorno" />
+            </div>
+            <div class="field">
+              <label>Temperatura aire de suministro (°C)</label>
+              <input type="number" step="0.1" name="temp_aire_suministro" />
+            </div>
+            <div class="field">
+              <label>Temperatura ambiente exterior (°C)</label>
+              <input type="number" step="0.1" name="temp_ambiente_exterior" />
+            </div>
+          </div>
+          <div class="spacer"></div>
+
+<div class="file-input">
+  <p><strong>Por favor subir fotografía de la pantalla del equipo o manómetros donde se muestre la información solicitada.</strong></p>
+  <p><strong>Obligatorio</strong> • Formatos permitidos: JPG, PNG</p>
+  <input
+    id="fotos_refrigeracion"
+    type="file"
+    name="fotos_refrigeracion"
+    accept="image/*"
+    required
+  />
+  <div id="fotos-refrigeracion-error" class="error" style="display:none;">
+    Debe adjuntar al menos una fotografía del equipo o manómetros.
+  </div>
+</div>
+ <div class="spacer"></div>
+
+        </div>
+
+        <div class="field-group">
+          <div class="field-group-title">Configuración de control y sensores</div>
+          <div class="grid grid-3">
+            <div class="field">
+              <label>Setpoint de temperatura (°C)</label>
+              <input type="number" step="0.1" name="setpoint_temp" />
+            </div>
+            <div class="field">
+              <label>Setpoint de humedad (%)</label>
+              <input type="number" step="0.1" name="setpoint_humedad" />
+            </div>
+            <div class="field">
+              <label>Alarmas configuradas</label>
+              <select name="alarmas_configuradas">
+                <option value="">Seleccione...</option>
+                <option>Sí</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label>¿Cuáles alarmas?</label>
+              <textarea name="alarmas_cuales"></textarea>
+            </div>
+            <div class="field">
+              <label>Comunicación</label>
+              <select name="comunicacion">
+                <option value="">Seleccione...</option>
+                <option>Sí</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="field">
+            <label>Protocolo de comunicación</label>
+            <select name="protocolo">
+            <option value="">Seleccione...</option>
+            <option value="Modbus RTU">Modbus RTU</option>
+            <option value="Modbus TCP/IP">Modbus TCP/IP</option>
+            <option value="BACnet">BACnet</option>
+            <option value="SNMP">SNMP</option>
+            </select>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 4 -->
+      <section class="step-content" data-step-content="3">
+        <div class="field-group">
+          <div class="field-group-title">Verificación de funcionamiento</div>
+          <div class="grid grid-2">
+            <div class="field field-full">
+              <label>Compresor 1 (estado / observaciones)</label>
+              <textarea name="compresor1"></textarea>
+            </div>
+            <div class="field field-full">
+              <label>Compresor 2 (si aplica)</label>
+              <textarea name="compresor2"></textarea>
+            </div>
+            <div class="field">
+              <label>Ventiladores – RPM (%) medida</label>
+              <input type="number" step="0.1" name="ventiladores_rpm" />
+            </div>
+            <div class="field field-full">
+              <label>Humidificador – OK / Falla / Observaciones</label>
+              <textarea name="humidificador_estado"></textarea>
+            </div>
+            <div class="field field-full">
+              <label>Resistencia deshumidificación – OK / Falla / Observaciones</label>
+              <textarea name="resistencia_deshumidificacion"></textarea>
+            </div>
+            <div class="field">
+              <label>Prueba alarma alta temperatura (OK / No OK)</label>
+              <input type="text" name="prueba_alarma_alta_temp" />
+            </div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="field-group">
+          <div class="field-group-title">Observaciones y recomendaciones</div>
+          <div class="grid grid-1">
+            <textarea name="observaciones" placeholder="Condiciones especiales, desviaciones o pendientes."></textarea>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="field-group">
+          <div class="field-group-title">Fotos de evidencia (obligatorias)</div>
+          <div class="file-input">
+            <p>Adjuntar fotos del equipo instalado donde se aprecie la instalacion final.</p>
+            <p><strong>Formato:</strong> JPG, PNG.</p>
+            <input id="fotos" type="file" name="fotos" accept="image/*" multiple required />
+            <div id="fotos-error" class="error" style="display:none;">
+              Debe adjuntar al menos una foto.
+            </div>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+         <div class="field-group">
+  <div class="field-group-title">Firmas</div>
+
+  <div class="grid grid-2">
+    <!-- Firma del técnico -->
+    <div class="field">
+      <label><strong>Firma del técnico:</strong></label>
+      <div class="signature-wrapper">
+        <canvas
+          id="signatureCanvas"
+          class="signature-canvas"
+          width="600"
+          height="200"
+        ></canvas>
+        <div class="signature-toolbar">
+          <span class="signature-hint">
+            Firme con el mouse (laptop) o con el dedo (móvil).
+          </span>
+          <button
+            type="button"
+            id="clearSignature"
+            class="btn btn-ghost"
+          >
+            Borrar firma técnico
+          </button>
+        </div>
+        <div id="firma-error" class="error" style="display:none;">
+          La firma del técnico es obligatoria.
+        </div>
+      </div>
+    </div>
+
+    <!-- Firma del cliente / usuario final -->
+    <div class="field">
+      <label><strong>Firma del cliente / usuario final:</strong></label>
+      <div class="signature-wrapper">
+        <canvas
+          id="signatureCanvasCliente"
+          class="signature-canvas"
+          width="600"
+          height="200"
+        ></canvas>
+        <div class="signature-toolbar">
+          <span class="signature-hint">
+            Firme con el mouse (laptop) o con el dedo (móvil).
+          </span>
+          <button
+            type="button"
+            id="clearSignatureCliente"
+            class="btn btn-ghost">
+            Borrar firma cliente
+          </button>
+        </div>
+        <div id="firma-cliente-error" class="error" style="display:none;">
+          La firma del cliente / usuario final es obligatoria.
+        </div>
+      </div>
+    </div>
+  </div>
+      </div>
+
+      </section>
+
+      <footer class="actions">
+        <button type="button" id="btnPrev" class="btn btn-outline" disabled>« Anterior</button>
+        <div class="actions-right">
+          <button type="button" id="btnNext" class="btn btn-primary">
+            Siguiente »
+          </button>
+          <button type="submit" id="btnSubmit" class="btn btn-primary" style="display:none;">
+            Enviar y generar PDF
+          </button>
+        </div>
+      </footer>
+
+      <div id="message" class="message"></div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
